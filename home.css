@@ -260,6 +260,7 @@ html[data-theme="light"] .partner-logo img { filter: grayscale(1) brightness(0);
 .contact-link:hover b { transform: translate(3px, -3px); }
 .contact-form-panel h3 { margin: 0 0 24px; font-size: clamp(1.7rem, 2.5vw, 2.1rem); line-height: 1.2; }
 .contact-form { display: flex; flex-direction: column; gap: 20px; }
+.contact-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .contact-field { display: grid; gap: 6px; }
 .contact-field label { color: var(--muted); font-size: 0.9rem; }
 .contact-field input, .contact-field select, .contact-field textarea { width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); font: inherit; font-size: 0.95rem; }
@@ -272,8 +273,9 @@ html[data-theme="light"] .partner-logo img { filter: grayscale(1) brightness(0);
 .contact-submit:disabled { cursor: wait; opacity: 0.7; }
 .contact-form-note, .contact-form-status { margin: 0; color: var(--quiet); font-size: 0.78rem; line-height: 1.5; }
 .contact-form-note a { color: var(--green-bright); text-decoration: underline; text-underline-offset: 3px; }
-.contact-form-status[data-state="success"] { color: var(--green-bright); }
-.contact-form-status[data-state="error"] { color: var(--red); }
+.contact-form-status[data-state="success"], .contact-form-status[data-state="error"] { padding: 13px 15px; border-left: 3px solid currentColor; font-size: 0.95rem; }
+.contact-form-status[data-state="success"] { background: var(--green-wash); color: var(--green-bright); }
+.contact-form-status[data-state="error"] { background: rgba(224, 70, 70, 0.12); color: var(--red); }
 
 .legal-page { min-height: 100vh; padding: 150px 0 100px; background: var(--surface); }
 .legal-content { max-width: 900px; }

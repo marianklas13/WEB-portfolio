@@ -10,7 +10,7 @@
       ? "Aktuálna voľba: externý obsah je povolený."
       : storedChoice === "rejected"
         ? "Aktuálna voľba: externý obsah je odmietnutý."
-        : "Zatiaľ si nevybral/a.";
+        : "Zatiaľ ste ešte nič nevybrali.";
   };
 
   const syncGoogleFonts = () => {
