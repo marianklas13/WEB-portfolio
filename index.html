@@ -7,7 +7,7 @@
   <meta name="description" content="Marian Klas — strih videa, audio postprodukcia a grafika pre firmy, tvorcov a podujatia." />
   <title>klascut</title>
   <link rel="icon" href="assets/Loga/PNG/klascut_icon_transparent_white.png" />
-  <link rel="stylesheet" href="home.css?v=20261230-5" />
+  <link rel="stylesheet" href="home.css?v=20270101-1" />
   <link rel="stylesheet" href="shared.css?v=20261230-4" />
 </head>
 <body>
@@ -233,21 +233,52 @@
 
     <section class="contact-section">
       <div class="container contact-inner">
-        <div class="contact-layout" id="kontakt">
+        <div class="contact-panel" id="kontakt">
           <div class="contact-copy" data-reveal="left">
-            <div class="section-kicker">MÁŠ PROJEKT?</div>
-            <h2>Poďme sa<br /><em>porozprávať.</em></h2>
-          </div>
-          <div class="contact-details" data-reveal="right">
-            <p>Pri každom projekte mám rád najprv dobrý rozhovor. Napíš mi, čo plánuješ, ako si to predstavuješ a dohodneme sa na detailoch.</p>
+            <div class="section-kicker">KONTAKT</div>
+            <h2>Máš projekt?<br /><em>Ozvi sa mi.</em></h2>
+            <p class="contact-intro">Napíš mi, čo plánuješ. Spoločne nájdeme správny strih, zvuk alebo vizuál pre tvoj projekt.</p>
             <div class="contact-links">
-              <a class="contact-link" href="mailto:marian.klas13@gmail.com" aria-label="Napísať e-mail na marian.klas13@gmail.com">
-                <span>E-MAIL</span><strong>marian.klas13@gmail.com</strong><b aria-hidden="true">↗</b>
-              </a>
               <a class="contact-link" href="tel:+421908729388" aria-label="Zavolať na číslo +421 908 729 388">
                 <span>TELEFÓN</span><strong>+421 908 729 388</strong><b aria-hidden="true">↗</b>
               </a>
+              <a class="contact-link" href="mailto:marian.klas13@gmail.com" aria-label="Napísať e-mail na marian.klas13@gmail.com">
+                <span>E-MAIL</span><strong>marian.klas13@gmail.com</strong><b aria-hidden="true">↗</b>
+              </a>
             </div>
+          </div>
+          <div class="contact-form-panel" data-reveal="right">
+            <h3>Napíš mi!</h3>
+            <form class="contact-form" id="contactForm" action="https://formspree.io/f/mqpbjrod" method="POST">
+              <input type="hidden" name="_subject" value="Nová správa z klascut.sk" />
+              <div class="contact-field">
+                <label for="contactName">Tvoje meno</label>
+                <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Meno a priezvisko" required />
+              </div>
+              <div class="contact-field">
+                <label for="contactEmail">E-mailová adresa</label>
+                <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="ty@priklad.sk" required />
+              </div>
+              <div class="contact-field">
+                <label for="contactService">S čím ti môžem pomôcť?</label>
+                <select id="contactService" name="service" required>
+                  <option value="" selected disabled>Vyber službu...</option>
+                  <option value="Video strih">Video strih</option>
+                  <option value="Audio a podcast">Audio a podcast</option>
+                  <option value="Grafika">Grafika</option>
+                  <option value="Iné">Iné / ešte neviem</option>
+                </select>
+              </div>
+              <div class="contact-field">
+                <label for="contactMessage">Povedz mi viac o svojom projekte</label>
+                <textarea id="contactMessage" name="message" rows="3" placeholder="Čo plánuješ a s čím potrebuješ pomôcť?" required></textarea>
+              </div>
+              <button class="button button--light contact-submit" type="submit">
+                <span data-submit-label>Odoslať správu</span><span aria-hidden="true">→</span>
+              </button>
+              <p class="contact-form-note" id="contactFormNote">Odoslané údaje sa použijú na odpoveď na tvoju správu. Viac v <a href="obchodne-podmienky.html">zásadách súkromia</a>.</p>
+              <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </div>
@@ -462,6 +493,43 @@
       updateFullscreenState();
     });
 
+  </script>
+  <script>
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+      const submitButton = contactForm.querySelector('button[type="submit"]');
+      const submitLabel = submitButton.querySelector("[data-submit-label]");
+      const formStatus = document.getElementById("contactFormStatus");
+      const idleLabel = submitLabel.textContent;
+
+      contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        submitButton.disabled = true;
+        formStatus.dataset.state = "sending";
+        formStatus.textContent = "Správa sa odosiela…";
+        submitLabel.textContent = "Odosielam…";
+
+        try {
+          const response = await fetch(contactForm.action, {
+            method: contactForm.method,
+            body: new FormData(contactForm),
+            headers: { Accept: "application/json" }
+          });
+          if (!response.ok) throw new Error(`Formspree returned ${response.status}`);
+
+          contactForm.reset();
+          formStatus.dataset.state = "success";
+          formStatus.textContent = "Ďakujem, správa bola odoslaná. Ozvem sa ti čoskoro.";
+        } catch (error) {
+          console.error("Contact form submission failed:", error);
+          formStatus.dataset.state = "error";
+          formStatus.textContent = "Správu sa nepodarilo odoslať. Skús to znova alebo mi napíš priamo na e-mail.";
+        } finally {
+          submitButton.disabled = false;
+          submitLabel.textContent = idleLabel;
+        }
+      });
+    }
   </script>
 </body>
 </html>
