@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
   <meta name="theme-color" content="#0A0C09" />
   <meta name="description" content="Vybrané video, audio a grafické projekty Mariana Klasa." />
   <title>klascut — Portfólio</title>
@@ -15,21 +16,21 @@
 
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="index.html" class="brand-lockup" aria-label="klascut — domov">
+      <a href="/" class="brand-lockup" aria-label="klascut — domov">
         <img src="assets/Loga/SVG/klascut_horizontal_transparent_white_no_detail.svg" alt="klascut" class="brand-logo" />
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Hlavná navigácia">
-        <a href="index.html#sluzby">Služby</a>
+        <a href="/#sluzby">Služby</a>
         <details class="nav-dropdown">
           <summary>Projekty</summary>
           <div class="nav-submenu">
-            <a href="index.html#portfolio">Ukážky</a>
-            <a href="portfolio.html" aria-current="page">Portfólio</a>
+            <a href="/#portfolio">Ukážky</a>
+            <a href="/portfolio" aria-current="page">Portfólio</a>
           </div>
         </details>
-        <a href="index.html#spoluprace">Spolupráce</a>
-        <a href="index.html#o-mne">O mne</a>
-        <a href="index.html#kontakt">Kontakt</a>
+        <a href="/#spoluprace">Spolupráce</a>
+        <a href="/#o-mne">O mne</a>
+        <a href="/#kontakt">Kontakt</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Prepnúť na svetlý režim">
@@ -94,7 +95,7 @@
       <h2 id="privacyNoticeTitle">Súkromie a externý obsah</h2>
       <p>Google Fonts, YouTube a Vimeo videá/náhľady a Spotify podcasty sa načítajú až po povolení. Voľbu témy a súhlasu ukladáme lokálne. Nastavenie môžeš kedykoľvek zmeniť v päte.</p>
       <p class="privacy-choice-status" id="privacyChoiceStatus" aria-live="polite"></p>
-      <a href="obchodne-podmienky.html">Podrobnosti o súkromí</a>
+      <a href="/obchodne-podmienky.html">Podrobnosti o súkromí</a>
     </div>
     <div class="privacy-notice-actions">
       <button type="button" data-external-consent="accept">Povoliť externý obsah</button>
@@ -104,10 +105,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="index.html#top" class="footer-brand" aria-label="klascut — hore"><img src="assets/Loga/SVG/klascut_horizontal_transparent_white_no_detail.svg" alt="klascut" class="footer-logo" /></a>
+      <a href="/#top" class="footer-brand" aria-label="klascut — hore"><img src="assets/Loga/SVG/klascut_horizontal_transparent_white_no_detail.svg" alt="klascut" class="footer-logo" /></a>
       <div class="footer-meta">
         <span>© <span id="currentYear"></span> klascut — Marian Klas</span>
-        <a href="obchodne-podmienky.html">Podmienky a súkromie</a>
+        <a href="/obchodne-podmienky.html">Podmienky a súkromie</a>
         <button type="button" class="footer-settings-link" data-open-privacy-settings aria-controls="privacyNotice">Nastavenia súkromia</button>
       </div>
     </div>
@@ -950,7 +951,7 @@
       const next = new URLSearchParams();
       if (activeCategory !== "video") next.set("kategoria", activeCategory);
       if (searchQuery) next.set("q", searchQuery);
-      history.replaceState(null, "", `portfolio.html${next.size ? `?${next}` : ""}`);
+      history.replaceState(null, "", `/portfolio${next.size ? `?${next}` : ""}`);
     };
 
     document.querySelectorAll("[data-filter]").forEach((btn) => {

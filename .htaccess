@@ -1,0 +1,12 @@
+RewriteEngine On
+
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+portfolio\.html(?:[?\s]) [NC]
+RewriteRule ^portfolio\.html$ /portfolio [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+portfolio/index\.html(?:[?\s]) [NC]
+RewriteRule ^portfolio/index\.html$ /portfolio [R=301,L]
+
+RewriteRule ^portfolio/?$ portfolio/index.html [L]
