@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="sk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0C09" />
+  <meta name="description" content="Vybrané video, audio a grafické projekty Mariana Klasa." />
+  <title>klascut — Portfólio</title>
+  <link rel="icon" href="assets/Loga/PNG/klascut_icon_transparent_white.png" />
+  <link rel="stylesheet" href="portfolio.css?v=20261230-5" />
+  <link rel="stylesheet" href="shared.css?v=20261230-4" />
+</head>
+<body>
+  <div class="timeline-progress" id="timelineProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-lockup" aria-label="klascut — domov">
+        <img src="assets/Loga/SVG/klascut_horizontal_transparent_white_no_detail.svg" alt="klascut" class="brand-logo" />
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Hlavná navigácia">
+        <a href="index.html#sluzby">Služby</a>
+        <details class="nav-dropdown">
+          <summary>Projekty</summary>
+          <div class="nav-submenu">
+            <a href="index.html#portfolio">Ukážky</a>
+            <a href="portfolio.html" aria-current="page">Portfólio</a>
+          </div>
+        </details>
+        <a href="index.html#spoluprace">Spolupráce</a>
+        <a href="index.html#o-mne">O mne</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Prepnúť na svetlý režim">
+          <svg class="theme-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="16" cy="16" r="6"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6.1 6.1 9 9M23 23l2.9 2.9m0-19.8L23 9M9 23l-2.9 2.9"/>
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section portfolio-section" id="top">
+      <div class="container">
+        <p class="portfolio-kicker">PORTFÓLIO</p>
+        <div class="section-head">
+          <h1>Vybrané <em>projekty.</em></h1>
+        </div>
+        <div class="catalog-toolbar">
+          <div class="toolbar-row">
+            <div class="filters" role="tablist" aria-label="Filter kategórie">
+              <button class="filter-btn is-active" data-filter="video" type="button">Video</button>
+              <button class="filter-btn" data-filter="reels" type="button">Reels</button>
+              <button class="filter-btn" data-filter="podcast" type="button">Zvuk</button>
+              <button class="filter-btn" data-filter="grafika" type="button">Grafika</button>
+            </div>
+            <div class="search-box">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="searchInput" placeholder="Hľadať projekt..." aria-label="Hľadať v projektoch" />
+            </div>
+          </div>
+        </div>
+
+        <article class="featured-case" id="featuredCase"></article>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock-player" id="dockPlayer" aria-live="polite">
+    <div class="dock-inner">
+      <button type="button" class="play-circle-btn" id="dockPlayBtn" aria-label="Prehrať alebo pozastaviť">▶</button>
+      <div class="dock-content">
+        <div class="dock-title" id="dockTitle">Nič sa neprehráva</div>
+        <div class="dock-sub" id="dockClient">klascut audio</div>
+        <div class="audio-controls-row" style="margin-top: 0.35rem;">
+          <div class="scrubber" id="dockScrubber"><div class="scrubber-fill" id="dockFill"></div></div>
+          <span class="time-readout" id="dockTime">0:00 / 0:00</span>
+          <input class="audio-volume-control" id="dockVolume" data-audio-volume type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Hlasitosť podcastu" aria-valuetext="70 %" />
+        </div>
+      </div>
+      <button type="button" class="dock-speed" id="dockSpeedBtn" title="Rýchlosť prehrávania">1.0×</button>
+      <button type="button" class="submission-del" id="dockCloseBtn">Zavrieť</button>
+    </div>
+  </div>
+
+  <aside class="privacy-notice" id="privacyNotice" aria-labelledby="privacyNoticeTitle">
+    <div class="privacy-notice-copy">
+      <h2 id="privacyNoticeTitle">Súkromie a externý obsah</h2>
+      <p>Google Fonts, YouTube a Vimeo videá/náhľady a Spotify podcasty sa načítajú až po povolení. Voľbu témy a súhlasu ukladáme lokálne. Nastavenie môžeš kedykoľvek zmeniť v päte.</p>
+      <p class="privacy-choice-status" id="privacyChoiceStatus" aria-live="polite"></p>
+      <a href="obchodne-podmienky.html">Podrobnosti o súkromí</a>
+    </div>
+    <div class="privacy-notice-actions">
+      <button type="button" data-external-consent="accept">Povoliť externý obsah</button>
+      <button type="button" data-external-consent="reject">Odmietnuť externý obsah</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html#top" class="footer-brand" aria-label="klascut — hore"><img src="assets/Loga/SVG/klascut_horizontal_transparent_white_no_detail.svg" alt="klascut" class="footer-logo" /></a>
+      <div class="footer-meta">
+        <span>© <span id="currentYear"></span> klascut — Marian Klas</span>
+        <a href="obchodne-podmienky.html">Podmienky a súkromie</a>
+        <button type="button" class="footer-settings-link" data-open-privacy-settings aria-controls="privacyNotice">Nastavenia súkromia</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" aria-label="Zavrieť náhľad">×</button>
+    <div id="lightbox-stage" class="lightbox-stage"></div>
+    <div id="lightbox-caption"></div>
+  </dialog>
+
+  <script src="consent.js?v=20261230"></script>
+  <script>
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const headerLogo = document.querySelector(".brand-logo");
+    const footerLogo = document.querySelector(".footer-logo");
+    const favicon = document.querySelector('link[rel="icon"]');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const LOGO_BASE = "assets/Loga/SVG/";
+    const themeAssets = {
+      light: {
+        logo: "klascut_horizontal_transparent_no_detail.svg",
+        favicon: "klascut_icon_transparent.png",
+        color: "#FFFFFF"
+      },
+      dark: {
+        logo: "klascut_horizontal_transparent_white_no_detail.svg",
+        favicon: "klascut_icon_transparent_white.png",
+        color: "#0A0C09"
+      }
+    };
+
+    const applyTheme = (theme) => {
+      const mode = theme === "light" ? "light" : "dark";
+      const assets = themeAssets[mode];
+      htmlEl.setAttribute("data-theme", mode);
+      themeToggle.setAttribute("aria-label", `Prepnúť na ${mode === "dark" ? "svetlý" : "tmavý"} režim`);
+      [headerLogo, footerLogo].filter(Boolean).forEach((logo) => { logo.src = `${LOGO_BASE}${assets.logo}`; });
+      if (favicon) favicon.href = `assets/Loga/PNG/${assets.favicon}`;
+      if (themeColor) themeColor.content = assets.color;
+      themeToggle.innerHTML = mode === "dark"
+        ? '<svg class="theme-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="6"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6.1 6.1 9 9M23 23l2.9 2.9m0-19.8L23 9M9 23l-2.9 2.9"/></svg>'
+        : '<svg class="theme-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25.8 20.7A12 12 0 0 1 11.3 6.2 12.5 12.5 0 1 0 25.8 20.7Z"/></svg>';
+    };
+    let externalContentAllowed = window.klascutConsent.allowed;
+    const savedTheme = localStorage.getItem("klas-theme");
+    applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark");
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("klas-theme", next);
+      applyTheme(next);
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Zavrieť menu" : "Otvoriť menu");
+      if (!open) navLinks.querySelectorAll(".nav-dropdown[open]").forEach((dropdown) => { dropdown.open = false; });
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (!event.target.closest("a")) return;
+      navLinks.querySelectorAll(".nav-dropdown[open]").forEach((dropdown) => { dropdown.open = false; });
+      navLinks.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Otvoriť menu");
+    });
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.05 });
+    document.documentElement.classList.add("reveal-ready");
+
+    const ITEMS = [
+      { id: "hadzima-uvod", title: '"Začiatok v pozícii rektora UNIZA"', channel: "Branislav Hadzima", channelUrl: "https://www.youtube.com/@branislavhadzima", tags: [], classification: "Akademický projekt", client: "UNIZA", clientKey: "uniza", category: "video", type: "youtube", youtubeId: "FAFroJ7rZnU", poster: "https://img.youtube.com/vi/FAFroJ7rZnU/hqdefault.jpg", role: "Finálny strih", year: "2026" },
+      { id: "promonumenta", title: "Pravidelná starostlivosť zachováva hodnotu", channel: "Pro Monumenta", channelUrl: "https://www.youtube.com/@promonumenta9551", tags: [], classification: "Klientsky projekt", client: "Pro Monumenta", clientKey: "promonumenta", category: "video", type: "youtube", youtubeId: "chqlcVA9m2Y", poster: "https://img.youtube.com/vi/chqlcVA9m2Y/hqdefault.jpg", role: "Promo video", year: "2025" },
+      { id: "fri-ples-2025", title: "UNIZA - FRI ples 2025!", poster: "https://i.vimeocdn.com/video/2243629729-4d4ebfd3ad955714e04d89b1054e19753a8eb2694e400367bd7f1c19686b5349-d_640?region=us", tags: [], classification: "Akademický projekt", client: "UNIZA", clientKey: "uniza", category: "video", type: "vimeo", vimeoSrc: "https://player.vimeo.com/video/1259129188?autopause=0&player_id=0&app_id=58479", vimeoOpenUrl: "https://vimeo.com/1259129188", role: "Aftermovie", year: "2025" },
+      { id: "noc-strojarov-2025", title: "UNIZA - Noc Strojárov 2025!", poster: "https://i.vimeocdn.com/video/2243630822-ff316c982718c4e7b86a93e40411232098641118a15146c2edc95460974403db-d_640?region=us", tags: [], classification: "Akademický projekt", client: "UNIZA", clientKey: "uniza", category: "video", type: "vimeo", vimeoSrc: "https://player.vimeo.com/video/1259129769?autopause=0&player_id=0&app_id=58479", vimeoOpenUrl: "https://vimeo.com/1259129769", role: "Aftermovie", year: "2025" },
+      { id: "friples", title: "FRIPLES | FRI UNIZA", poster: "https://i.vimeocdn.com/video/2243632561-661e3c0bdd908b37c0f68dbee760818bdde4207b8f58e5633619c9535d50325c-d_640?region=us", tags: [], classification: "Klientsky projekt", client: "UNIZA", clientKey: "uniza", category: "video", type: "vimeo", vimeoSrc: "https://player.vimeo.com/video/1259129860?autopause=0&player_id=0&app_id=58479", vimeoOpenUrl: "https://vimeo.com/1259129860", role: "Aftermovie", year: "2025", aspectRatio: "4:3" },
+      { id: "frickovica", title: "FRIČKOVICA | FRI UNIZA", poster: "https://i.vimeocdn.com/video/2243631545-da98fb92b5b4a15de5ee8e66932b37168e66a7089959b1f69ece21054045f496-d_640?region=us", tags: [], classification: "Klientsky projekt", client: "UNIZA", clientKey: "uniza", category: "video", type: "vimeo", vimeoSrc: "https://player.vimeo.com/video/1259129243?autopause=0&player_id=0&app_id=58479", vimeoOpenUrl: "https://vimeo.com/1259129243", role: "Aftermovie", year: "2025" },
+      { id: "hadzima-poznamka", title: "Akú víziu má kandidát na rektora pre UNIZA? | Prof. Ing. Branislav Hadzima, PhD.", channel: "itečko", channelUrl: "https://www.youtube.com/@itecko", tags: [], classification: "Akademický projekt", client: "UNIZA", clientKey: "uniza", category: "video", type: "youtube", youtubeId: "zqqkckXJX6I", poster: "https://img.youtube.com/vi/zqqkckXJX6I/hqdefault.jpg", role: "Finálny strih", year: "2026" },
+      { id: "hadzima-pod", title: "PRECESTOVAL 200+ krajín! | Peter Dosedla", channel: "itečko", channelUrl: "https://www.youtube.com/@itecko", tags: [], classification: "Akademický projekt", client: "UNIZA", clientKey: "uniza", category: "video", type: "youtube", youtubeId: "eAr49gKApJw", poster: "https://img.youtube.com/vi/eAr49gKApJw/hqdefault.jpg", role: "Finálny strih", year: "2026" },
+      { id: "fritalks-dekan", title: "FriTalks — Prvá epizóda už 24.12.2024", client: "UNIZA", clientKey: "uniza", category: "podcast", type: "spotify", spotifySrc: "https://open.spotify.com/embed/episode/2XZx9HwCOJOfidE3JaQzV5?utm_source=generator&si=a25feb51b940461f", spotifyHeight: "352", spotifyOpenUrl: "https://open.spotify.com/episode/2XZx9HwCOJOfidE3JaQzV5", classification: "Klientsky projekt", role: "Podcast video", year: "2025" },
+      { id: "fri-pod-8", title: "FriTalks — 8 | PhD. štúdium? Čo ťa tam čaká?", client: "UNIZA", clientKey: "uniza", category: "podcast", type: "spotify", spotifySrc: "https://open.spotify.com/embed/episode/0xD51x2br1OKahzlWGXIJA?utm_source=generator&si=20ac9e4acbd94e5f", spotifyHeight: "352", spotifyOpenUrl: "https://open.spotify.com/episode/0xD51x2br1OKahzlWGXIJA", classification: "Klientsky projekt", role: "Strih zvuku", year: "2025" },
+      { id: "fri-13", title: "FriTalks — 13 | Aj akademická pôda môže byť štartovacou dráhou k podnikaniu či cestovaniu (Eva Malichová)", client: "UNIZA", clientKey: "uniza", category: "podcast", type: "spotify", spotifySrc: "https://open.spotify.com/embed/episode/4yuZaTWTTDGtqzv649srOP?utm_source=generator&si=389dbaa28c9a41ce", spotifyHeight: "352", spotifyOpenUrl: "https://open.spotify.com/episode/4yuZaTWTTDGtqzv649srOP", classification: "Klientsky projekt", role: "Strih zvuku", year: "2025" },
+      { id: "slovac", title: "Slovacom — INOVIA", channel: "klascut", channelUrl: "https://www.youtube.com/@klascut", tags: [], classification: "Klientsky projekt", client: "INOVIA", clientKey: "inovia", category: "video", type: "youtube", youtubeId: "7DqJ1jpWGo0", poster: "https://img.youtube.com/vi/7DqJ1jpWGo0/hqdefault.jpg", role: "Finálny strih", year: "2025" },
+      { id: "inovia-bus", title: "Inovácie v pohybe — INOVIA", channel: "Inovačné centrum INOVIA", channelUrl: "https://www.youtube.com/@InovacnecentrumINOVIA", tags: [], classification: "Klientsky projekt", client: "INOVIA", clientKey: "inovia", category: "video", type: "youtube", youtubeId: "BeYoHbjqO0Y", poster: "https://img.youtube.com/vi/BeYoHbjqO0Y/hqdefault.jpg", role: "Promo video", year: "2025" },
+      { id: "iprobio", title: "iProbio: ako vzniká globálna firma z regiónu — INOVIA", channel: "Inovačné centrum INOVIA", channelUrl: "https://www.youtube.com/@InovacnecentrumINOVIA", tags: [], classification: "Klientsky projekt", client: "INOVIA", clientKey: "inovia", category: "video", type: "youtube", youtubeId: "U75EHOUky3w", poster: "https://img.youtube.com/vi/U75EHOUky3w/hqdefault.jpg", role: "Promo video", year: "2025" },
+      { id: "gm1", title: "GMT — video 1", client: "GMT", clientKey: "gmt", projectGroup: "gmt", category: "reels", type: "youtube", youtubeId: "IZSmSU_MqFg", poster: "https://img.youtube.com/vi/IZSmSU_MqFg/hqdefault.jpg", classification: "Klientsky projekt", role: "Finálny strih", year: "2025", orientation: "portrait" },
+      { id: "gm2", title: "GMT — video 2", client: "GMT", clientKey: "gmt", projectGroup: "gmt", category: "reels", type: "youtube", youtubeId: "WmDGgs0fUvI", poster: "https://img.youtube.com/vi/WmDGgs0fUvI/hqdefault.jpg", classification: "Klientsky projekt", role: "Finálny strih", year: "2025", orientation: "portrait" },
+      { id: "gm3", title: "GMT — video 3", client: "GMT", clientKey: "gmt", projectGroup: "gmt", category: "reels", type: "youtube", youtubeId: "d9MAksDUUDo", poster: "https://img.youtube.com/vi/d9MAksDUUDo/hqdefault.jpg", classification: "Klientsky projekt", role: "Finálny strih", year: "2025", orientation: "portrait" },
+      { id: "bez-teba", title: "Bez Teba - bedňa (official video)", channel: "klascut", channelUrl: "https://www.youtube.com/@klascut", tags: [], classification: "Vlastný projekt", client: "klascut", clientKey: "klascut", category: "video", type: "youtube", youtubeId: "2GPGDI6yUFc", poster: "https://img.youtube.com/vi/2GPGDI6yUFc/hqdefault.jpg", role: "Finálny strih", year: "2025" },
+      { id: "omega-rollup", title: "Grafický výstup OMEGA — Roll-up", client: "OMEGA", clientKey: "ostatne", projectGroup: "omega", projectGroupTitle: "Grafické výstupy OMEGA", description: "Návrh roll-upu pre OMEGA Foto & Video (860 × 2010 mm).", category: "grafika", type: "image", src: "portfolio/Grafika/OMEGA_DARK_rollup_860x2010mm-Recovered.webp", classification: "Akademický projekt", role: "Tlač", year: "2025", orientation: "portrait" },
+      { id: "omega-banner", title: "Grafický výstup OMEGA — Banner", client: "OMEGA", clientKey: "ostatne", projectGroup: "omega", projectGroupTitle: "Grafické výstupy OMEGA", description: "Návrh banneru pre OMEGA Foto & Video (300 × 150 cm).", category: "grafika", type: "image", src: "portfolio/Grafika/OMEGA_DARK_banner_300x150cm.webp", classification: "Akademický projekt", role: "Tlač", year: "2025", orientation: "landscape" },
+      { id: "klascut-logo-horizontal", title: "Horizontálne logo klascut", client: "klascut", clientKey: "klascut", projectGroup: "klascut-logo", projectGroupTitle: "Vlastný návrh loga klascut", description: "Vlastný návrh hlavnej horizontálnej podoby loga klascut.", category: "grafika", type: "image", src: "assets/Loga/SVG/klascut_horizontal_transparent_white_no_detail.svg", classification: "Vlastný projekt", role: "Návrh identity", year: "2026", orientation: "landscape" },
+      { id: "klascut-logo-symbol", title: "Samostatný symbol klascut", client: "klascut", clientKey: "klascut", projectGroup: "klascut-logo", projectGroupTitle: "Vlastný návrh loga klascut", description: "Samostatný symbol loga navrhnutý pre ikony a malé formáty.", category: "grafika", type: "image", src: "assets/Loga/SVG/klascut_icon_transparent_white.svg", classification: "Vlastný projekt", role: "Návrh identity", year: "2026", orientation: "landscape" },
+      { id: "klascut-logo-square", title: "Štvorcové logo klascut", client: "klascut", clientKey: "klascut", projectGroup: "klascut-logo", projectGroupTitle: "Vlastný návrh loga klascut", description: "Kompaktnejšia štvorcová verzia vlastného loga klascut.", category: "grafika", type: "image", src: "assets/Loga/SVG/klascut_square_transparent_white.svg", classification: "Vlastný projekt", role: "Návrh identity", year: "2026", orientation: "landscape" },
+      { id: "zamestnanec", title: "Zamestnanec mesiaca", client: "Offgreen", clientKey: "ostatne", projectGroup: "offgreen", projectGroupTitle: "Séria príspevkov Offgreen", description: "Príspevok predstavujúci zamestnanca mesiaca.", category: "grafika", type: "image", src: "portfolio/Grafika/zamestanec.webp", classification: "Klientsky projekt", role: "Sociálne siete", year: "2025", orientation: "portrait" },
+      { id: "merch", title: "Offgreen merch", client: "Offgreen", clientKey: "ostatne", projectGroup: "offgreen", projectGroupTitle: "Séria príspevkov Offgreen", description: "Promo príspevok predstavujúci merch Offgreen.", category: "grafika", type: "image", src: "portfolio/Grafika/merch.webp", classification: "Klientsky projekt", role: "Sociálne siete", year: "2025", orientation: "portrait" },
+      { id: "novinka", title: "Novinka", client: "Offgreen", clientKey: "ostatne", projectGroup: "offgreen", projectGroupTitle: "Séria príspevkov Offgreen", description: "Príspevok s novinkou pre sociálne siete Offgreen.", category: "grafika", type: "image", src: "portfolio/Grafika/novinka.webp", classification: "Klientsky projekt", role: "Sociálne siete", year: "2025", orientation: "portrait" },
+      { id: "sutaze", title: "Súťaž", client: "Offgreen", clientKey: "ostatne", projectGroup: "offgreen", projectGroupTitle: "Séria príspevkov Offgreen", description: "Súťažný príspevok s pravidlami zapojenia.", category: "grafika", type: "image", src: "portfolio/Grafika/sutaze template.webp", classification: "Klientsky projekt", role: "Sociálne siete", year: "2025", orientation: "portrait" },
+      {
+        id: "nsd-posts",
+        title: "Séria príspevkov NSD",
+        client: "NSD",
+        clientKey: "ostatne",
+        projectGroup: "nsd",
+        projectGroupTitle: "Séria príspevkov NSD",
+        description: "Séria príspevkov pre NSD o každodenne rozoberaných témach.",
+        category: "grafika",
+        type: "gallery",
+        src: "portfolio/Grafika/NSD posts/Instagram post - 62.webp",
+        classification: "Klientsky projekt",
+        gallery: Array.from({ length: 9 }, (_, i) => {
+          const num = 62 + i;
+          return `portfolio/Grafika/NSD posts/Instagram post - ${num}.webp`;
+        }),
+        role: "Séria príspevkov",
+        orientation: "portrait",
+        year: "2025"
+      }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedCategory = params.get("kategoria");
+    let activeCategory = ["video", "reels", "podcast", "grafika"].includes(requestedCategory) ? requestedCategory : "video";
+    let searchQuery = (params.get("q") || "").trim().toLowerCase();
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.value = searchQuery;
+
+    const featuredCase = document.getElementById("featuredCase");
+    const catalogGrid = document.getElementById("catalogGrid");
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#39;"
+    })[character]);
+    const renderProjectMetadata = (item) => {
+      const channel = item.channel && item.channelUrl
+        ? `<div class="project-channel">Kanál: <a href="${escapeHtml(item.channelUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.channel)}</a></div>`
+        : "";
+      const tags = Array.isArray(item.tags) && item.tags.length
+        ? `<div class="project-tags" aria-label="Tagy">${item.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>`
+        : "";
+      return channel || tags ? `<div class="project-metadata">${channel}${tags}</div>` : "";
+    };
+    const renderProjectClassification = (item) => {
+      const classification = String(item.classification || "").trim();
+      return classification ? `<span class="case-classification">${escapeHtml(classification)}</span>` : "";
+    };
+    const renderYouTubePreviewImage = (item) => externalContentAllowed
+      ? `<img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+      : `<span class="youtube-preview-placeholder" role="img" aria-label="YouTube náhľad je vypnutý">YouTube náhľad je vypnutý</span>`;
+    const renderVimeoPreviewImage = (item) => externalContentAllowed
+      ? `<img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+      : `<span class="vimeo-preview-placeholder" role="img" aria-label="Vimeo náhľad je vypnutý">Vimeo</span>`;
+    const renderYouTubePreviewButton = (item, featured = false) => `
+      <button type="button" class="${featured ? "featured-media-button" : `case-thumb${item.orientation === "portrait" ? " is-portrait" : ""}`}" data-open-id="${escapeHtml(item.id)}" aria-label="Prehrať: ${escapeHtml(item.title)}">
+        ${renderYouTubePreviewImage(item)}
+        <span class="${featured ? "featured-play-icon" : "video-preview-play"}" aria-hidden="true">▶</span>
+      </button>
+    `;
+    const renderVimeoPreviewButton = (item, featured = false) => `
+      <button type="button" class="${featured ? "featured-media-button" : "case-thumb"}" data-open-id="${escapeHtml(item.id)}" aria-label="Prehrať: ${escapeHtml(item.title)}">
+        ${renderVimeoPreviewImage(item)}
+        <span class="${featured ? "featured-play-icon" : "video-preview-play"}" aria-hidden="true">▶</span>
+      </button>
+    `;
+    const renderGraphicCard = (item) => `
+      <article class="case-card" data-reveal="up">
+        <button type="button" class="case-thumb is-graphic-${item.orientation === "portrait" ? "portrait" : "landscape"}" data-open-id="${escapeHtml(item.id)}">
+          <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+        </button>
+        <div class="case-info">
+          <h3>${escapeHtml(item.title)}</h3>
+          ${item.description ? `<p class="case-description">${escapeHtml(item.description)}</p>` : ""}
+          ${renderProjectClassification(item)}
+        </div>
+      </article>
+    `;
+
+    const fmtTime = (sec) => {
+      if (!Number.isFinite(sec) || sec <= 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    };
+
+    const audioEl = new Audio();
+    audioEl.preload = "metadata";
+    audioEl.volume = 0.7;
+    let currentAudioId = null;
+    let currentAudioSources = [];
+    let currentAudioSourceIndex = 0;
+    let currentAudioRole = "";
+    let audioPlayRequested = false;
+    let audioFailureReported = false;
+    const speeds = [1, 1.25, 1.5, 0.85];
+    let speedIdx = 0;
+
+    const dockPlayer = document.getElementById("dockPlayer");
+    const dockTitle = document.getElementById("dockTitle");
+    const dockClient = document.getElementById("dockClient");
+    const dockPlayBtn = document.getElementById("dockPlayBtn");
+    const dockFill = document.getElementById("dockFill");
+    const dockTime = document.getElementById("dockTime");
+    const dockSpeedBtn = document.getElementById("dockSpeedBtn");
+    const dockVolumeControl = document.getElementById("dockVolume");
+
+    const syncAudioUi = () => {
+      const isPlaying = !audioEl.paused && Boolean(currentAudioId);
+      dockPlayBtn.textContent = isPlaying ? "❚❚" : "▶";
+      document.querySelectorAll(".audio-deck-card").forEach((card) => {
+        const match = card.dataset.audioId === currentAudioId;
+        card.classList.toggle("is-playing", match && isPlaying);
+        const btn = card.querySelector("[data-audio-toggle]");
+        if (btn) btn.textContent = match && isPlaying ? "❚❚" : "▶";
+        if (match) {
+          const duration = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
+          const currentTime = duration && Number.isFinite(audioEl.currentTime) ? audioEl.currentTime : 0;
+          const pct = duration ? (currentTime / duration) * 100 : 0;
+          const fill = card.querySelector(".scrubber-fill");
+          const read = card.querySelector(".time-readout");
+          if (fill) fill.style.width = `${pct}%`;
+          if (read) read.textContent = `${fmtTime(currentTime)} / ${fmtTime(duration)}`;
+        }
+      });
+      document.querySelectorAll("[data-audio-volume]").forEach((control) => {
+        control.value = String(audioEl.volume);
+        control.setAttribute("aria-valuetext", `${Math.round(audioEl.volume * 100)} %`);
+      });
+      if (currentAudioId) {
+        const duration = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
+        const currentTime = duration && Number.isFinite(audioEl.currentTime) ? audioEl.currentTime : 0;
+        const pct = duration ? (currentTime / duration) * 100 : 0;
+        dockFill.style.width = `${pct}%`;
+        dockTime.textContent = `${fmtTime(currentTime)} / ${fmtTime(duration)}`;
+      }
+    };
+
+    const reportAudioFailure = (error) => {
+      if (!currentAudioId || audioFailureReported) return;
+      audioFailureReported = true;
+      audioPlayRequested = false;
+      audioEl.pause();
+      dockClient.textContent = "Podcast sa nepodarilo prehrať. Skúste to znova.";
+      dockFill.style.width = "0%";
+      dockTime.textContent = "0:00 / 0:00";
+      console.error(`Prehrávanie podcastu ${currentAudioId} zlyhalo.`, error);
+      syncAudioUi();
+    };
+
+    const tryNextAudioSource = (error) => {
+      if (currentAudioSourceIndex + 1 >= currentAudioSources.length) return false;
+      currentAudioSourceIndex += 1;
+      console.warn(`Skúšam záložný zdroj podcastu ${currentAudioId}.`, error);
+      dockClient.textContent = "Načítavam záložný zdroj podcastu…";
+      audioEl.src = currentAudioSources[currentAudioSourceIndex];
+      audioEl.load();
+      dockFill.style.width = "0%";
+      dockTime.textContent = "0:00 / 0:00";
+      if (audioPlayRequested) requestAudioPlayback();
+      return true;
+    };
+
+    const handleAudioPlayFailure = (error, sourceIndex, audioId) => {
+      if (sourceIndex !== currentAudioSourceIndex || audioId !== currentAudioId || !currentAudioId) return;
+      if (error && error.name === "NotSupportedError" && tryNextAudioSource(error)) return;
+      reportAudioFailure(error);
+    };
+
+    const requestAudioPlayback = () => {
+      audioPlayRequested = true;
+      const sourceIndex = currentAudioSourceIndex;
+      const audioId = currentAudioId;
+      try {
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch((error) => handleAudioPlayFailure(error, sourceIndex, audioId));
+        }
+      } catch (error) {
+        handleAudioPlayFailure(error, sourceIndex, audioId);
+      }
+    };
+
+    const playAudioItem = (item) => {
+      if (currentAudioId === item.id) {
+        if (audioEl.paused) requestAudioPlayback();
+        else {
+          audioPlayRequested = false;
+          audioEl.pause();
+        }
+        return;
+      }
+      currentAudioId = item.id;
+      currentAudioSources = [item.src, item.fallbackSrc].filter(Boolean);
+      currentAudioSourceIndex = 0;
+      currentAudioRole = item.role;
+      audioFailureReported = false;
+      audioPlayRequested = false;
+      audioEl.src = item.src;
+      audioEl.load();
+      audioEl.playbackRate = speeds[speedIdx];
+      dockTitle.textContent = item.title;
+      dockClient.textContent = item.role;
+      dockPlayer.classList.add("is-visible");
+      document.body.classList.add("has-dock-player");
+      requestAudioPlayback();
+    };
+
+    dockPlayBtn.addEventListener("click", () => {
+      if (!currentAudioId) return;
+      if (audioEl.paused) requestAudioPlayback();
+      else {
+        audioPlayRequested = false;
+        audioEl.pause();
+      }
+    });
+    dockVolumeControl.addEventListener("input", () => {
+      audioEl.volume = Number(dockVolumeControl.value);
+      syncAudioUi();
+    });
+    dockSpeedBtn.addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      audioEl.playbackRate = speeds[speedIdx];
+      dockSpeedBtn.textContent = `${speeds[speedIdx]}×`;
+    });
+    document.getElementById("dockCloseBtn").addEventListener("click", () => {
+      audioPlayRequested = false; audioEl.pause(); currentAudioId = null;
+      dockPlayer.classList.remove("is-visible"); document.body.classList.remove("has-dock-player");
+      syncAudioUi();
+    });
+    document.getElementById("dockScrubber").addEventListener("click", (e) => {
+      if (!audioEl.duration) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      audioEl.currentTime = ((e.clientX - r.left) / r.width) * audioEl.duration;
+    });
+    audioEl.addEventListener("error", () => {
+      if (!currentAudioId || !audioEl.error) return;
+      const mediaError = new Error(`Chyba načítania alebo dekódovania audia (${audioEl.error.code}).`);
+      if (!tryNextAudioSource(mediaError)) reportAudioFailure(mediaError);
+    });
+    audioEl.addEventListener("playing", () => {
+      audioFailureReported = false;
+      dockClient.textContent = currentAudioRole;
+      syncAudioUi();
+    });
+    ["play", "pause", "timeupdate", "loadedmetadata", "volumechange", "ended"].forEach((ev) => audioEl.addEventListener(ev, syncAudioUi));
+
+    const dialog = document.getElementById("lightbox");
+    const stage = document.getElementById("lightbox-stage");
+    const caption = document.getElementById("lightbox-caption");
+
+    const renderVideoPlayer = (item, variant) => `
+      <div class="video-player ${escapeHtml(variant)}${item.orientation === "portrait" ? " is-portrait" : ""}" data-video-player>
+        <video src="${escapeHtml(item.src)}" preload="metadata" muted playsinline loop aria-label="${escapeHtml(item.title)}"></video>
+        <button class="video-center-toggle video-toggle" type="button" aria-label="Prehrať video" aria-pressed="false">
+          <svg class="video-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>
+          <svg class="video-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="video-controls">
+          <button class="video-control video-toggle" type="button" aria-label="Prehrať video" aria-pressed="false">
+            <svg class="video-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>
+            <svg class="video-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <input class="video-progress" type="range" min="0" max="0" step="0.1" value="0" aria-label="Pozícia videa" aria-valuetext="0:00 z 0:00" />
+          <span class="video-time">0:00 / 0:00</span>
+          <button class="video-control video-sound" type="button" aria-label="Zapnúť zvuk" aria-pressed="false">
+            <svg class="video-muted-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+            <svg class="video-unmuted-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+          </button>
+          <input class="video-volume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Hlasitosť videa" aria-valuetext="70 %" />
+          <button class="video-control video-fullscreen" type="button" aria-label="Prejsť na celú obrazovku" aria-pressed="false">
+            <svg class="video-fullscreen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+            <svg class="video-exit-fullscreen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5H3m13-5v5h5M3 16h5v5m13-5h-5v5"/></svg>
+          </button>
+        </div>
+        <span class="video-status" role="status" aria-live="polite"></span>
+      </div>
+    `;
+
+    const renderVideoPreview = (item, variant = "") => `
+      <button type="button" class="case-thumb video-preview${item.orientation === "portrait" ? " video-preview--portrait" : ""}${variant ? ` ${escapeHtml(variant)}` : ""}" data-open-id="${escapeHtml(item.id)}" aria-label="Otvoriť video: ${escapeHtml(item.title)}">
+        <video class="video-preview-media" src="${escapeHtml(item.src)}" preload="none" muted playsinline aria-hidden="true"></video>
+        <span class="video-preview-play" aria-hidden="true">▶</span>
+      </button>
+    `;
+
+    const videoPreviewObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const video = entry.target;
+        video.preload = "metadata";
+        video.load();
+        observer.unobserve(video);
+      });
+    }, { rootMargin: "200px 0px" });
+
+    const setupVideoPreviews = (previewRoot) => {
+      previewRoot.querySelectorAll(".video-preview-media").forEach((video) => {
+        const showPreviewFrame = () => {
+          if (video.dataset.previewFrameRequested || !Number.isFinite(video.duration) || video.duration <= 0) return;
+          video.dataset.previewFrameRequested = "true";
+          video.currentTime = Math.min(0.8, video.duration / 2);
+        };
+        video.addEventListener("loadedmetadata", showPreviewFrame, { once: true });
+        if (video.readyState >= 1) showPreviewFrame();
+        videoPreviewObserver.observe(video);
+      });
+    };
+
+    const fullscreenChangeHandlers = new WeakMap();
+    const setupVideoPlayers = (root = document) => {
+      root.querySelectorAll("[data-video-player]").forEach((player) => {
+        const video = player.querySelector("video");
+        const toggles = player.querySelectorAll(".video-toggle");
+        const soundToggle = player.querySelector(".video-sound");
+        const volumeControl = player.querySelector(".video-volume");
+        const fullscreenToggle = player.querySelector(".video-fullscreen");
+        const progress = player.querySelector(".video-progress");
+        const timeDisplay = player.querySelector(".video-time");
+        const status = player.querySelector(".video-status");
+        let controlsHideTimer = null;
+
+        const refreshFullscreenControls = () => {
+          if (controlsHideTimer !== null) window.clearTimeout(controlsHideTimer);
+          controlsHideTimer = null;
+          player.classList.remove("is-controls-hidden");
+          if (document.fullscreenElement !== player || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+          controlsHideTimer = window.setTimeout(() => {
+            if (document.fullscreenElement === player) player.classList.add("is-controls-hidden");
+          }, 1500);
+        };
+
+        const updatePlaybackState = () => {
+          const isPlaying = !video.paused && !video.ended;
+          player.classList.toggle("is-playing", isPlaying);
+          toggles.forEach((toggle) => {
+            toggle.setAttribute("aria-label", isPlaying ? "Pozastaviť video" : "Prehrať video");
+            toggle.setAttribute("aria-pressed", String(isPlaying));
+          });
+          refreshFullscreenControls();
+        };
+        const updateSoundState = () => {
+          const isMuted = video.muted || video.volume === 0;
+          player.classList.toggle("is-muted", isMuted);
+          soundToggle.setAttribute("aria-label", isMuted ? "Zapnúť zvuk" : "Vypnúť zvuk");
+          soundToggle.setAttribute("aria-pressed", String(!isMuted));
+          volumeControl.value = String(video.volume);
+          volumeControl.setAttribute("aria-valuetext", `${Math.round(video.volume * 100)} %`);
+        };
+        const updateProgress = () => {
+          const duration = Number.isFinite(video.duration) ? video.duration : 0;
+          const currentTime = Number.isFinite(video.currentTime) ? Math.min(video.currentTime, duration) : 0;
+          progress.max = String(duration);
+          progress.value = String(currentTime);
+          progress.disabled = duration === 0;
+          progress.setAttribute("aria-valuetext", `${fmtTime(currentTime)} z ${fmtTime(duration)}`);
+          timeDisplay.textContent = `${fmtTime(currentTime)} / ${fmtTime(duration)}`;
+        };
+        let firstFrameRequested = false;
+        const initializeFirstFrame = () => {
+          updateProgress();
+          if (firstFrameRequested || !video.paused || !Number.isFinite(video.duration) || video.duration <= 0) return;
+          firstFrameRequested = true;
+          video.currentTime = Math.min(0.8, video.duration / 2);
+        };
+        const showPlayerError = (message) => {
+          player.classList.add("has-player-error");
+          status.textContent = message;
+        };
+        const updateFullscreenState = () => {
+          const isFullscreen = document.fullscreenElement === player;
+          player.classList.toggle("is-fullscreen", isFullscreen);
+          fullscreenToggle.setAttribute("aria-label", isFullscreen ? "Ukončiť celú obrazovku" : "Prejsť na celú obrazovku");
+          fullscreenToggle.setAttribute("aria-pressed", String(isFullscreen));
+          refreshFullscreenControls();
+        };
+
+        toggles.forEach((toggle) => toggle.addEventListener("click", () => {
+          if (video.paused) {
+            video.play().catch(() => showPlayerError("Video sa nepodarilo prehrať."));
+          } else {
+            video.pause();
+          }
+        }));
+        soundToggle.addEventListener("click", () => {
+          if (video.muted || video.volume === 0) {
+            if (video.volume === 0) video.volume = 0.7;
+            video.muted = false;
+          } else {
+            video.muted = true;
+          }
+          updateSoundState();
+        });
+        volumeControl.addEventListener("input", () => {
+          video.volume = Number(volumeControl.value);
+          video.muted = video.volume === 0;
+          updateSoundState();
+        });
+        progress.addEventListener("input", () => {
+          if (Number.isFinite(video.duration)) video.currentTime = Number(progress.value);
+          updateProgress();
+        });
+        fullscreenToggle.addEventListener("click", async () => {
+          try {
+            if (document.fullscreenElement === player) {
+              await document.exitFullscreen();
+            } else {
+              await player.requestFullscreen();
+            }
+          } catch {
+            showPlayerError("Celú obrazovku sa nepodarilo zapnúť.");
+          }
+        });
+        video.addEventListener("play", updatePlaybackState);
+        video.addEventListener("pause", updatePlaybackState);
+        video.addEventListener("volumechange", updateSoundState);
+        video.addEventListener("timeupdate", updateProgress);
+        video.addEventListener("loadedmetadata", initializeFirstFrame, { once: true });
+        video.addEventListener("seeked", updateProgress);
+        video.addEventListener("durationchange", updateProgress);
+        video.addEventListener("error", () => showPlayerError("Video sa nepodarilo prehrať."));
+        video.addEventListener("playing", () => {
+          player.classList.remove("has-player-error");
+          status.textContent = "";
+        });
+        const previousFullscreenHandler = fullscreenChangeHandlers.get(player);
+        if (previousFullscreenHandler) document.removeEventListener("fullscreenchange", previousFullscreenHandler);
+        document.addEventListener("fullscreenchange", updateFullscreenState);
+        fullscreenChangeHandlers.set(player, updateFullscreenState);
+        player.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "mouse" && document.fullscreenElement === player) refreshFullscreenControls();
+        });
+        video.volume = Number(volumeControl.value);
+        if (video.readyState >= 1) initializeFirstFrame();
+        updatePlaybackState();
+        updateSoundState();
+        updateProgress();
+        updateFullscreenState();
+      });
+    };
+
+    const clearLightboxStage = () => {
+      stage.querySelectorAll("[data-video-player]").forEach((player) => {
+        const handler = fullscreenChangeHandlers.get(player);
+        if (handler) {
+          document.removeEventListener("fullscreenchange", handler);
+          fullscreenChangeHandlers.delete(player);
+        }
+      });
+      stage.innerHTML = "";
+      stage.classList.remove("is-gallery");
+    };
+
+    const openLightbox = (item) => {
+      if ((item.type === "youtube" || item.type === "vimeo") && !externalContentAllowed) {
+        window.klascutConsent.open();
+        return;
+      }
+      clearLightboxStage();
+      caption.innerHTML = "";
+      let lightboxVideo = null;
+      if (item.type === "youtube") {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&playsinline=1`;
+        const youtubeUrl = item.youtubeUrl || `https://www.youtube.com/watch?v=${item.youtubeId}`;
+        iframe.title = item.title;
+        if (item.orientation === "portrait") iframe.classList.add("is-portrait");
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        stage.appendChild(iframe);
+        caption.innerHTML = `${escapeHtml(item.title)} — <a href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--red);">Otvoriť na YouTube ↗</a>${renderProjectMetadata(item)}`;
+      } else if (item.type === "vimeo") {
+        const iframe = document.createElement("iframe");
+        iframe.src = item.vimeoSrc;
+        iframe.title = item.title;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allow = "autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media";
+        if (item.aspectRatio === "4:3") iframe.classList.add("is-four-three");
+        stage.appendChild(iframe);
+        caption.innerHTML = `${escapeHtml(item.title)} — <a href="${escapeHtml(item.vimeoOpenUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--red);">Otvoriť vo Vimeo ↗</a>${renderProjectMetadata(item)}`;
+      } else if (item.type === "gallery") {
+        stage.classList.add("is-gallery");
+        stage.innerHTML = item.gallery.map((src, index) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(item.title)}, príspevok ${index + 1}" loading="lazy" />`).join("");
+        caption.textContent = item.description ? `${item.title} — ${item.description}` : item.title;
+      } else if (item.type === "video") {
+        stage.innerHTML = renderVideoPlayer(item, "video-player--lightbox");
+        setupVideoPlayers(stage);
+        lightboxVideo = stage.querySelector("video");
+        lightboxVideo.muted = false;
+        caption.innerHTML = `${escapeHtml(item.title)}${renderProjectMetadata(item)}`;
+      } else {
+        const img = document.createElement("img");
+        img.src = item.src; img.alt = item.title;
+        stage.appendChild(img);
+        caption.textContent = item.category === "grafika" ? "" : item.title;
+      }
+      dialog.showModal();
+      if (lightboxVideo) {
+        lightboxVideo.play().catch(() => {
+          const player = lightboxVideo.closest("[data-video-player]");
+          player.classList.add("has-player-error");
+          player.querySelector(".video-status").textContent = "Video sa nepodarilo prehrať.";
+        });
+      }
+    };
+    const bindOpenItemButtons = (root) => {
+      root.querySelectorAll("[data-open-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = ITEMS.find((candidate) => candidate.id === btn.dataset.openId);
+          if (item) openLightbox(item);
+        });
+      });
+    };
+    const closeDialog = () => { clearLightboxStage(); dialog.close(); };
+    dialog.querySelector(".lightbox-close").addEventListener("click", closeDialog);
+    dialog.addEventListener("cancel", clearLightboxStage);
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) closeDialog(); });
+
+    window.addEventListener("klascut:external-consent-change", (event) => {
+      externalContentAllowed = event.detail.allowed;
+      if (!externalContentAllowed && dialog.open) closeDialog();
+      renderCatalog();
+    });
+
+    const renderCatalog = () => {
+      revealObserver.disconnect();
+      videoPreviewObserver.disconnect();
+      catalogGrid.classList.toggle("is-audio-catalog", activeCategory === "podcast");
+      document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("is-active", b.dataset.filter === activeCategory));
+      const filtered = ITEMS.filter((it) => {
+        const okCat = it.category === activeCategory;
+        const okQ = !searchQuery || `${it.title} ${it.client} ${it.role} ${it.description || ""} ${it.projectGroupTitle || ""}`.toLowerCase().includes(searchQuery);
+        return okCat && okQ;
+      });
+
+      if (!filtered.length) {
+        featuredCase.style.display = "none";
+        featuredCase.innerHTML = "";
+        catalogGrid.innerHTML = `<p class="results-count">Žiadny projekt nezodpovedá zvoleným filtrom.</p>`;
+        return;
+      }
+
+      const heroItem = activeCategory === "podcast" || activeCategory === "grafika" ? null : filtered.find((item) => !item.projectGroup) || null;
+      if (heroItem) {
+        featuredCase.style.display = "grid";
+        featuredCase.dataset.reveal = "up";
+        const heroMedia = heroItem.type === "video"
+          ? renderVideoPreview(heroItem, "video-preview--featured")
+          : heroItem.type === "audio"
+            ? `<div class="featured-audio-visual" aria-hidden="true"><div class="audio-bars"><span></span><span></span><span></span><span></span><span></span></div></div>`
+            : heroItem.type === "youtube"
+                ? renderYouTubePreviewImage(heroItem)
+              : heroItem.type === "vimeo"
+                ? renderVimeoPreviewImage(heroItem)
+              : `<img src="${escapeHtml(heroItem.poster || heroItem.src)}" alt="${escapeHtml(heroItem.title)}" loading="lazy" />`;
+        const featuredMediaContent = heroItem.type === "youtube" || heroItem.type === "vimeo"
+          ? (heroItem.type === "youtube" ? renderYouTubePreviewButton(heroItem, true) : renderVimeoPreviewButton(heroItem, true)).replace('data-open-id=', 'id="heroMediaAction" data-open-id=')
+          : heroMedia;
+        const featuredTitle = heroItem.category === "grafika" && heroItem.type !== "gallery" ? "" : heroItem.title;
+        const featuredMeta = heroItem.category === "grafika" ? "" : heroItem.role;
+        const featuredAction = `
+          <button type="button" class="project-action" id="heroActionBtn">
+            ${heroItem.type === "audio" ? "Prehrať v audio prehrávači ↗" : "Otvoriť náhľad ↗"}
+          </button>
+        `;
+
+        featuredCase.innerHTML = `
+          <div class="featured-media${heroItem.orientation === "portrait" ? " is-portrait" : ""}">${featuredMediaContent}</div>
+          <div class="featured-body">
+            <div>
+              ${featuredTitle ? `<h2>${escapeHtml(featuredTitle)}</h2>` : ""}
+              ${featuredMeta ? `<div class="case-meta-line">${escapeHtml(featuredMeta)}</div>` : ""}
+              ${renderProjectMetadata(heroItem)}
+              ${renderProjectClassification(heroItem)}
+            </div>
+            ${featuredAction}
+          </div>
+        `;
+        const activateHero = () => {
+          if (heroItem.type === "audio") playAudioItem(heroItem); else openLightbox(heroItem);
+        };
+        const heroMediaAction = document.getElementById("heroMediaAction");
+        if (heroMediaAction) heroMediaAction.addEventListener("click", activateHero);
+        const heroActionButton = document.getElementById("heroActionBtn");
+        if (heroActionButton) heroActionButton.addEventListener("click", activateHero);
+        bindOpenItemButtons(featuredCase);
+      } else {
+        featuredCase.style.display = "none";
+        featuredCase.innerHTML = "";
+      }
+
+      const rest = heroItem ? filtered.filter((item) => item.id !== heroItem.id) : filtered;
+      const renderedGroups = new Set();
+      catalogGrid.innerHTML = rest.map((it) => {
+        if (it.projectGroup) {
+          if (renderedGroups.has(it.projectGroup)) return "";
+          renderedGroups.add(it.projectGroup);
+          const groupItems = rest.filter((item) => item.projectGroup === it.projectGroup);
+          if (it.category === "grafika") {
+            return `
+              <section class="graphic-project-group${it.projectGroup === "nsd" ? " graphic-project-group--nsd" : it.projectGroup === "klascut-logo" ? " graphic-project-group--identity" : ""}" data-reveal="up" aria-labelledby="${escapeHtml(it.projectGroup)}-heading">
+                <div class="graphic-project-head">
+                  <h2 id="${escapeHtml(it.projectGroup)}-heading">${escapeHtml(it.projectGroupTitle || it.title)}</h2>
+                </div>
+                <div class="graphic-project-grid">${groupItems.map(renderGraphicCard).join("")}</div>
+              </section>
+            `;
+          }
+          return `
+            <section class="reel-project-group" data-reveal="up" aria-labelledby="${escapeHtml(it.projectGroup)}-heading">
+              <div class="reel-project-head">
+                <div class="reel-project-title">
+                  <h2 id="${escapeHtml(it.projectGroup)}-heading">${escapeHtml(it.client)} <span>— Reels</span></h2>
+                  ${renderProjectClassification(it)}
+                </div>
+              </div>
+              <div class="reel-grid">
+                ${groupItems.map((reel) => `
+                  <article class="reel-card">
+                    ${reel.type === "youtube" ? renderYouTubePreviewButton(reel) : reel.type === "vimeo" ? renderVimeoPreviewButton(reel) : renderVideoPreview(reel)}
+                  </article>
+                `).join("")}
+              </div>
+            </section>
+          `;
+        }
+        if (it.type === "spotify") {
+          return `
+            <article class="audio-deck-card spotify-deck-card" data-reveal="up">
+              <div class="audio-deck-head">
+                <div>
+                  <span class="audio-kicker">PODCAST</span>
+                  <h3>${escapeHtml(it.title)}</h3>
+                  <span class="audio-role">${escapeHtml(it.role)}</span>
+                  ${renderProjectClassification(it)}
+                </div>
+              </div>
+              <div class="spotify-embed-container" data-spotify-src="${escapeHtml(it.spotifySrc)}" data-spotify-title="${escapeHtml(it.title)}" data-spotify-height="${escapeHtml(it.spotifyHeight)}" data-spotify-open-url="${escapeHtml(it.spotifyOpenUrl)}">
+                <div class="external-embed-placeholder">
+                  <p>Spotify podcast sa načíta po povolení externého obsahu.</p>
+                  <a href="${escapeHtml(it.spotifyOpenUrl)}" target="_blank" rel="noopener noreferrer">Otvoriť v Spotify ↗</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+        if (it.type === "audio") {
+          return `
+            <article class="audio-deck-card" data-audio-id="${escapeHtml(it.id)}" data-reveal="up">
+              <div class="audio-deck-head">
+                <div>
+                  <span class="audio-kicker">PODCAST</span>
+                  <h3>${escapeHtml(it.title)}</h3>
+                  <span class="audio-role">${escapeHtml(it.role)}</span>
+                  ${renderProjectClassification(it)}
+                </div>
+                <div class="audio-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="audio-controls-row">
+                <button type="button" class="play-circle-btn" data-audio-toggle="${escapeHtml(it.id)}" aria-label="Prehrať ${escapeHtml(it.title)}">▶</button>
+                <div class="scrubber" data-audio-scrub="${escapeHtml(it.id)}"><div class="scrubber-fill"></div></div>
+                <span class="time-readout">0:00 / 0:00</span>
+                <input class="audio-volume-control" data-audio-volume type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Hlasitosť podcastu" aria-valuetext="70 %" />
+              </div>
+            </article>
+          `;
+        }
+        const media = it.type === "video"
+          ? renderVideoPreview(it)
+          : it.type === "youtube"
+            ? renderYouTubePreviewButton(it)
+            : it.type === "vimeo"
+              ? renderVimeoPreviewButton(it)
+            : `<button type="button" class="case-thumb" data-open-id="${escapeHtml(it.id)}">
+                <img src="${escapeHtml(it.poster || it.src)}" alt="${escapeHtml(it.title)}" loading="lazy" />
+              </button>`;
+        const classificationMarkup = renderProjectClassification(it) || "<span>Náhľad →</span>";
+        const info = it.type === "gallery"
+          ? `<div class="case-info"><h3>${escapeHtml(it.title)}</h3>${renderProjectClassification(it)}</div>`
+          : it.type === "image"
+            ? renderProjectClassification(it) ? `<div class="case-info case-info--classification">${renderProjectClassification(it)}</div>` : ""
+            : `<div class="case-info"><h3>${escapeHtml(it.title)}</h3>${renderProjectMetadata(it)}<div class="case-footer"><span>${escapeHtml(it.role)}</span>${classificationMarkup}</div></div>`;
+
+        return `
+          <article class="case-card" data-reveal="up">
+            ${media}
+            ${info}
+          </article>
+        `;
+      }).join("");
+
+      setupVideoPreviews(featuredCase);
+      setupVideoPreviews(catalogGrid);
+      window.klascutConsent.syncEmbeds();
+      bindOpenItemButtons(catalogGrid);
+
+      catalogGrid.querySelectorAll("[data-audio-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = ITEMS.find((x) => x.id === btn.dataset.audioToggle);
+          if (item) playAudioItem(item);
+        });
+      });
+      catalogGrid.querySelectorAll("[data-audio-volume]").forEach((control) => {
+        control.addEventListener("input", () => {
+          audioEl.volume = Number(control.value);
+          syncAudioUi();
+        });
+      });
+
+      catalogGrid.querySelectorAll("[data-audio-scrub]").forEach((bar) => {
+        bar.addEventListener("click", (e) => {
+          const id = bar.dataset.audioScrub;
+          const item = ITEMS.find((x) => x.id === id);
+          if (!item) return;
+          if (currentAudioId !== id) playAudioItem(item);
+          const rect = bar.getBoundingClientRect();
+          const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+          const applySeek = () => { audioEl.currentTime = ratio * audioEl.duration; };
+          if (audioEl.duration) applySeek(); else audioEl.addEventListener("loadedmetadata", applySeek, { once: true });
+        });
+      });
+      [featuredCase, ...catalogGrid.querySelectorAll("[data-reveal]")].forEach((element) => revealObserver.observe(element));
+      syncAudioUi();
+    };
+
+    const syncUrl = () => {
+      const next = new URLSearchParams();
+      if (activeCategory !== "video") next.set("kategoria", activeCategory);
+      if (searchQuery) next.set("q", searchQuery);
+      history.replaceState(null, "", `portfolio.html${next.size ? `?${next}` : ""}`);
+    };
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => { activeCategory = btn.dataset.filter; syncUrl(); renderCatalog(); });
+    });
+    searchInput.addEventListener("input", () => { searchQuery = searchInput.value.trim().toLowerCase(); syncUrl(); renderCatalog(); });
+
+    renderCatalog();
+
+    const progress = document.getElementById("timelineProgress");
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0})`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  </script>
+</body>
+</html>
