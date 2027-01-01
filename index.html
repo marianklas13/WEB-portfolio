@@ -233,7 +233,7 @@
 
     <section class="contact-section">
       <div class="container contact-inner">
-        <div class="contact-panel" id="kontakt">
+        <div class="contact-panel" id="kontakt" tabindex="-1">
           <div class="contact-copy" data-reveal="left">
             <div class="section-kicker">KONTAKT</div>
             <h2>Máš projekt?<br /><em>Ozvi sa mi.</em></h2>
@@ -369,6 +369,22 @@
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Otvoriť menu");
       }
+    });
+    document.querySelectorAll('a[href^="#"]:not([href="#top"])').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.getElementById(link.hash.slice(1));
+        if (!target) return;
+        const section = target.closest("section") || target;
+        event.preventDefault();
+        if (window.location.hash !== link.hash) history.pushState(null, "", link.hash);
+        if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+        section.focus({ preventScroll: true });
+        const targetRect = section.getBoundingClientRect();
+        window.scrollTo({
+          top: window.scrollY + targetRect.top - (window.innerHeight - targetRect.height) / 2,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        });
+      });
     });
 
     currentYear.textContent = new Date().getFullYear();
