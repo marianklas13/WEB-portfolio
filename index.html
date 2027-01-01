@@ -383,9 +383,13 @@
         if (window.location.hash !== link.hash) history.pushState(null, "", link.hash);
         if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
         section.focus({ preventScroll: true });
+        const isMobile = window.matchMedia("(max-width: 640px)").matches;
         const targetRect = section.getBoundingClientRect();
+        const scrollOffset = isMobile
+          ? parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+          : (window.innerHeight - targetRect.height) / 2;
         window.scrollTo({
-          top: window.scrollY + targetRect.top - (window.innerHeight - targetRect.height) / 2,
+          top: window.scrollY + targetRect.top - scrollOffset,
           behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         });
       });
